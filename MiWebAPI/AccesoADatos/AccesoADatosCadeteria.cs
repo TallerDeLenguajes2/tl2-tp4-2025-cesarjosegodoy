@@ -1,0 +1,60 @@
+using MiWebAPI.ModeloCadeteria;
+using System.Text.Json;
+
+
+namespace MiWebAPI.AcDatosCadeteria
+
+{
+    ///<summary>
+    ///Representa el Acceso a Datos de la Cadeteria
+    ///</summary>
+    public class AccesoADatosCadeteria
+    {
+        private const string FilePath = "data/Cadeteria.json";
+
+        private static readonly object _lock = new();
+
+        private List<Cadeteria> LeerDatos() // lee el archivo
+        {
+            if (!File.Exists(FilePath))
+                return new List<Cadeteria>();
+
+            var json = File.ReadAllText(FilePath);
+            return JsonSerializer.Deserialize<List<Cadeteria>>(json) ?? new List<Cadeteria>();
+
+        }
+        private void GuardarCadeterias(List<Cadeteria> Cadeterias)
+        {
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            var json = JsonSerializer.Serialize(Cadeterias, options); // serealiza lo que llega
+            File.WriteAllText(FilePath, json); // lo guarda como texto
+        }
+
+        public List<Cadeteria> GetAll() // permite obtener todos los estudiantes
+        {   // esta parte se llama semaforos
+            lock (_lock) // lock hace que solo ingrese una persona a la vez
+            {
+                return LeerDatos();
+            }
+
+
+        }
+
+        public Cadeteria? GetById(int id)
+        {
+            lock (_lock)
+            {
+
+                return LeerDatos().FirstOrDefault(e => e.Id == id);
+            }
+
+
+        }
+
+
+
+
+    }
+
+}
+

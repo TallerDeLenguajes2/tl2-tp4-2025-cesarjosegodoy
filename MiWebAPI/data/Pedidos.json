@@ -1,0 +1,34 @@
+[
+  {
+    "Nro": 1,
+    "Obs": "Mila",
+    "Estadopedido": "Pendiente",
+    "IdCliente": 1,
+    "IdCadete": 0,
+    "Monto": 2000.50
+  },
+  {
+    "Nro": 2,
+    "Obs": "papas fritas",
+    "Estadopedido": "Cancelado",
+    "IdCliente": 1,
+    "IdCadete": 0,
+    "Monto": 1000.50
+  },
+  {
+    "Nro": 3,
+    "Obs": "coca cola",
+    "Estadopedido": "Asignado",
+    "IdCliente": 1,
+    "IdCadete": 0,
+    "Monto": 500.50
+  },
+  {
+    "Nro": 4,
+    "Obs": "coca cola",
+    "Estadopedido": "Pendiente",
+    "IdCliente": 1,
+    "IdCadete": 0,
+    "Monto": 500.50
+  }
+]

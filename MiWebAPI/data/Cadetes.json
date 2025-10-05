@@ -1,0 +1,26 @@
+[
+  {
+    "Id": 1,
+    "Nombre": "Lucas Dominguez",
+    "Direccion": "Cordoba 698",
+    "Telefono": "3814589632"
+  },
+  {
+    "Id": 3,
+    "Nombre": "Pepe Grillo",
+    "Direccion": "Mendoza 123",
+    "Telefono": "3816987456"
+  },
+  {
+    "Id": 4,
+    "Nombre": "jose",
+    "Direccion": "belgrano 50",
+    "Telefono": "03813698888"
+  },
+  {
+    "Id": 5,
+    "Nombre": "Jose Godoy",
+    "Direccion": "Suipacha 2525",
+    "Telefono": "3814569872"
+  }
+]

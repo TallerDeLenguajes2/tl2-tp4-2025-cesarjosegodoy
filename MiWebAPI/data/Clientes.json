@@ -1,0 +1,20 @@
+[
+  {
+    "Nombre": "Juan Dominguez",
+    "Direccion": "Cordoba 500",
+    "Telefono": "3814235689",
+    "DatosReferenciaDireccion": "tiene una palmera en el frente"
+  },
+  {
+    "Nombre": "Lucio Manzilla",
+    "Direccion": "Santiago 100",
+    "Telefono": "38144876544",
+    "DatosReferenciaDireccion": "En la cancha"
+  },
+  {
+    "Nombre": "Juana Dominguez ",
+    "Direccion": "Cordoba 360",
+    "Telefono": "38145212334",
+    "DatosReferenciaDireccion": "al lado de la panaderia"
+  }
+]
