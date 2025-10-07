@@ -39,7 +39,36 @@ namespace MiWebAPI.AcDatosCliente
 
         }
 
+        /// <summary>Guarda una lista completa de clientes (útil si se modifican o agregan).</summary>
+        public void GuardarLista(List<Cliente> clientes)
+        {
+            lock (_lock)
+            {
+                GuardarCliente(clientes);
+            }
+        }
 
+        /// <summary>Agrega un nuevo cliente al archivo.</summary>
+        public Cliente AddCliente(Cliente cliente)
+        {
+            lock (_lock)
+            {
+                var clientes = LeerDatos();
+                cliente.Id = clientes.Any() ? clientes.Max(c => c.Id) + 1 : 1;
+                clientes.Add(cliente);
+                GuardarCliente(clientes);
+                return cliente;
+            }
+        }
+
+        /// <summary>Obtiene un cliente por su ID.</summary>
+        public Cliente? GetById(int id)
+        {
+            lock (_lock)
+            {
+                return LeerDatos().FirstOrDefault(c => c.Id == id);
+            }
+        }
 
     }
 }

@@ -11,7 +11,7 @@ namespace MiWebAPI.ModelsPedidos
         ///Representa a un Pedido con su Id y obs.
         ///</summary>
         private int nro;
-        private string obs;
+        private string? obs;
         private Estado estadopedido;
         private int idCliente;
         private int idCadete;
@@ -25,7 +25,7 @@ namespace MiWebAPI.ModelsPedidos
         ///<summary>
         ///Observacion del pedido.
         ///</summary>
-        public string Obs { get => obs; set => obs = value; }
+        public string? Obs { get => obs; set => obs = value; }
 
         ///<summary>
         ///Estado del pedido.

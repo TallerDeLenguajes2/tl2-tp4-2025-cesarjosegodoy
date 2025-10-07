@@ -147,7 +147,7 @@ namespace MiWebAPI.AcDatosPedidos
             }
         }
 
-         /// <summary>
+        /// <summary>
         /// Modifica un Pedido asignado.
         /// </summary>
         public bool UpdatePedido(int nro, Pedido pedido)
@@ -168,6 +168,21 @@ namespace MiWebAPI.AcDatosPedidos
                 return true;
             }
         }
+
+        /// <summary>
+        /// Permite actualizar el archivo JSON cuando se reasigna o asigna un pedido
+        /// </summary>
+        public void GuardarLista(List<Pedido> pedidos)
+        {
+            lock (_lock)
+            {
+                var options = new JsonSerializerOptions { WriteIndented = true };
+                var json = JsonSerializer.Serialize(pedidos, options);
+                File.WriteAllText(FilePath, json);
+            }
+        }
+
+
 
     }
 }

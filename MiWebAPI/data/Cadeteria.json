@@ -1,7 +1,9 @@
-[
-  {
-    "Id": 0,
-    "Nombre": "Cadetería La Rapida",
-    "Telefono": "3815689752"
-  }
-]
+
+{
+  "Id": 1,
+  "Nombre": "Cadetería La Rapida",
+  "Telefono": "381-5689752",
+  "ListadoCadetes": [],
+  "ListadoPedidos": [],
+  "ListadoClientes": []
+}

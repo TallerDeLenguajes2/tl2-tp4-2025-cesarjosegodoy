@@ -1,58 +1,53 @@
 using Microsoft.AspNetCore.Mvc;
+using MiWebAPI.Servicios;
 using MiWebAPI.ModeloCadeteria;
-using MiWebAPI.AcDatosCadeteria;
-using MiWebAPI.AcDatosCadete;
 
-
-namespace MiWebAPI.Controllers;
-
-///<summary>
-///Controlador para gestionar cadeterias.
-///</summary>
-[ApiController]
-[Route("api/{controller}")]
-
-public class CadeteriaController : ControllerBase
+namespace MiWebAPI.Controllers
 {
 
-    private AccesoADatosCadeteria ADCadeteria;
-
-    ///<summary>
-    ///Constructor Cadeteria
-    ///</summary>
-
-    public CadeteriaController()
+    /// <summary> Controlador central que maneja la Cadetería. </summary>
+    [ApiController]
+    [Route("api/[controller]")]
+    public class CadeteriaController : ControllerBase
     {
-        ADCadeteria = new AccesoADatosCadeteria();
+        private readonly CadeteriaServicio Servicio;
 
+        /// <summary> Controlador central que maneja la Cadetería. </summary>
+        public CadeteriaController()
+        {
+            Servicio = new CadeteriaServicio();
+        }
 
-        //Esto es el Constructor de la Clase
+        /// <summary>
+        /// Obtiene la información completa de la Cadetería con sus cadetes y pedidos.
+        /// </summary>
+        [HttpGet("datos")]
+        public IActionResult GetCadeteriaCompleta()
+        {
+            var cadeteria = Servicio.CargarCadeteria();
+            return Ok(cadeteria);
+        }
 
+        /// <summary>
+        /// Asigna un pedido a un cadete.
+        /// </summary>
+        [HttpPost("asignar")]
+        public IActionResult AsignarPedido([FromQuery] int pedido_id, [FromQuery] int cadete_id)
+        {
+            var resultado = Servicio.AsignarPedido(pedido_id, cadete_id);
+            if (!resultado) return NotFound("No se encontró el pedido.");
+            return Ok("Pedido asignado correctamente.");
+        }
+
+        /// <summary>
+        /// Reasigna un pedido a otro cadete.
+        /// </summary>
+        [HttpPut("reasignar")]
+        public IActionResult ReasignarPedido([FromQuery] int pedidoId, [FromQuery] int nuevoCadeteId)
+        {
+            var resultado = Servicio.ReasignarPedido(pedidoId, nuevoCadeteId);
+            if (!resultado) return NotFound("No se encontró el pedido.");
+            return Ok("Pedido reasignado correctamente.");
+        }
     }
-
-    
-
-    /// <summary>Lista todas las cadeterias.</summary>
-    [HttpGet]
-    public IActionResult GetCadeterias()
-    {
-        var Cadeterias = ADCadeteria.GetAll();
-        return Ok(Cadeterias);
-
-    }
-
-
-    ///<summary>Obtiene una Cadeteria cuyo id corresponda con el id buscado</summary>
-    ///<param name="id"> Id del Cadeteria buscada</param>
-    [HttpGet("{id}")]
-    public IActionResult GetCadeteria(int id)
-    {
-        var cadeteria = ADCadeteria.GetById(id);
-        if (cadeteria is null) return NotFound();
-        return Ok(cadeteria);
-    }
-
-
 }
-
-
